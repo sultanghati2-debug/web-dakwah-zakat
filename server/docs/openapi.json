@@ -1,0 +1,148 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Dakwah Digital & Kalkulator Zakat",
+    "version": "1.5.0",
+    "description": "Dokumentasi lengkap REST API Fase 0 hingga Fase 5: Edukasi Fiqh, Panduan & Doa, Engine Kalkulator Zakat, dan FAQ & Rujukan."
+  },
+  "servers": [
+    { "url": "http://localhost:5000/api/v1", "description": "Local Development" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Sistem"],
+        "summary": "Cek kesehatan API dan koneksi PostgreSQL",
+        "responses": { "200": { "description": "Server sehat" } }
+      }
+    },
+    "/edukasi": {
+      "get": {
+        "tags": ["Edukasi Fiqh"],
+        "summary": "Daftar materi ensiklopedia fiqh zakat",
+        "parameters": [
+          { "name": "kategori", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Daftar edukasi" } }
+      }
+    },
+    "/edukasi/mustahik": {
+      "get": {
+        "tags": ["Edukasi Fiqh"],
+        "summary": "Daftar 8 golongan mustahik (asnaf) dan dalil QS. At-Taubah: 60",
+        "responses": { "200": { "description": "Daftar 8 mustahik" } }
+      }
+    },
+    "/edukasi/{slug}": {
+      "get": {
+        "tags": ["Edukasi Fiqh"],
+        "summary": "Detail materi edukasi berdasarkan slug",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Detail edukasi" },
+          "404": { "description": "Materi tidak ditemukan" }
+        }
+      }
+    },
+    "/panduan": {
+      "get": {
+        "tags": ["Panduan & Doa"],
+        "summary": "Daftar tata cara, niat, dan doa zakat",
+        "parameters": [
+          { "name": "jenis", "in": "query", "schema": { "type": "string", "enum": ["tata_cara", "niat", "doa"] } }
+        ],
+        "responses": { "200": { "description": "Daftar panduan & doa" } }
+      }
+    },
+    "/panduan/niat": {
+      "get": {
+        "tags": ["Panduan & Doa"],
+        "summary": "Daftar niat zakat fitrah, maal, dan penghasilan",
+        "responses": { "200": { "description": "Daftar niat" } }
+      }
+    },
+    "/panduan/doa": {
+      "get": {
+        "tags": ["Panduan & Doa"],
+        "summary": "Daftar doa muzaki dan mustahik",
+        "responses": { "200": { "description": "Daftar doa" } }
+      }
+    },
+    "/kalkulator/nisab": {
+      "get": {
+        "tags": ["Kalkulator Zakat"],
+        "summary": "Mendapatkan harga acuan emas (85 gr) & beras (2,5 kg) dari master_nisab",
+        "responses": { "200": { "description": "Acuan nisab aktif" } }
+      }
+    },
+    "/kalkulator/hitung": {
+      "post": {
+        "tags": ["Kalkulator Zakat"],
+        "summary": "Kalkulasi zakat penghasilan, maal, atau fitrah tervalidasi server",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jenis"],
+                "properties": {
+                  "jenis": { "type": "string", "enum": ["penghasilan", "maal", "fitrah"] },
+                  "pendapatan": { "type": "number" },
+                  "pengeluaran": { "type": "number" },
+                  "aset": { "type": "number" },
+                  "hutang": { "type": "number" },
+                  "haulTerpenuhi": { "type": "boolean" },
+                  "jumlahJiwa": { "type": "integer" },
+                  "hargaEmas": { "type": "number" },
+                  "hargaBeras": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Hasil kalkulasi presisi" },
+          "400": { "description": "Validasi input gagal" }
+        }
+      }
+    },
+    "/faq": {
+      "get": {
+        "tags": ["FAQ & Rujukan"],
+        "summary": "Daftar FAQ zakat kontemporer",
+        "parameters": [
+          { "name": "kategori", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Daftar FAQ" } }
+      }
+    },
+    "/faq/search": {
+      "get": {
+        "tags": ["FAQ & Rujukan"],
+        "summary": "Pencarian FAQ case-insensitive berbasis PostgreSQL ILIKE & Full-Text Search",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "kategori", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Hasil pencarian FAQ" } }
+      }
+    },
+    "/faq/kategori": {
+      "get": {
+        "tags": ["FAQ & Rujukan"],
+        "summary": "Daftar kategori FAQ beserta jumlah pertanyaan",
+        "responses": { "200": { "description": "Daftar kategori" } }
+      }
+    },
+    "/faq/rujukan": {
+      "get": {
+        "tags": ["FAQ & Rujukan"],
+        "summary": "Daftar rujukan kitab fiqh muktamad dan regulasi zakat",
+        "responses": { "200": { "description": "Daftar rujukan" } }
+      }
+    }
+  }
+}

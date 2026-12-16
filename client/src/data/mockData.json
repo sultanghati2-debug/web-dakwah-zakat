@@ -1,0 +1,9 @@
+{
+  "modules": [
+    { "title": "Edukasi Zakat", "description": "Pahami dasar dan ketentuan zakat secara ringkas." },
+    { "title": "Panduan Doa", "description": "Temukan niat dan bacaan doa ibadah sehari-hari." },
+    { "title": "Kalkulator Zakat", "description": "Mulai menghitung zakat dengan acuan nisab yang jelas." },
+    { "title": "FAQ Zakat", "description": "Cari jawaban atas pertanyaan seputar zakat." }
+  ],
+  "status": "ready"
+}

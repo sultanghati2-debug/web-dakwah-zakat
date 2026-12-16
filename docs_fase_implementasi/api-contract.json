@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Dakwah Digital & Zakat",
+    "version": "1.0.0",
+    "description": "Kontrak API Foundation Fase 0"
+  },
+  "servers": [{ "url": "http://localhost:5000/api/v1" }],
+  "paths": {
+    "\/health": {
+      "get": {
+        "summary": "Status API dan koneksi database",
+        "responses": {
+          "200": {
+            "description": "API aktif",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#\/components\/schemas\/SuccessResponse" },
+                "example": {
+                  "success": true,
+                  "message": "Server sehat dan database terhubung",
+                  "data": { "status": "healthy", "databaseTime": "2026-11-04T00:00:00.000Z" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SuccessResponse": {
+        "type": "object",
+        "required": ["success", "message", "data"],
+        "properties": {
+          "success": { "type": "boolean", "const": true },
+          "message": { "type": "string" },
+          "data": { "type": "object" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["success", "message", "data"],
+        "properties": {
+          "success": { "type": "boolean", "const": false },
+          "message": { "type": "string" },
+          "data": { "type": "object", "nullable": true },
+          "errors": { "type": "array", "nullable": true }
+        }
+      }
+    }
+  }
+}

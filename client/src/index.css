@@ -1,1 +1,184 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  --font-arabic: "Noto Naskh Arabic", "Amiri", serif;
+
+  --color-canvas: #f4f2ec;
+  --color-surface: #fdfcfa;
+  --color-surface-soft: #eef2f9;
+  --color-border-soft: #dce2ee;
+  --color-ink: #0f1b3a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-navy-deep: #091024;
+  --color-navy-mid: #14285c;
+  --color-royal-blue: #2563eb;
+  --color-cream-soft: #f6f4ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tipografi teks Arab yang proporsional & tenang */
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 2.25;
+  letter-spacing: 0;
+}
+
+/* Scrollbar tersembunyi untuk filter pills horizontal di mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pola geometris islami lembut (low-opacity) */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2393c5fd' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.islamic-pattern-sage {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M36 6 L45 27 L66 36 L45 45 L36 66 L27 45 L6 36 L27 27 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Permukaan kartu lembut di atas kanvas warm cream */
+.card-serene {
+  background: linear-gradient(180deg, #fdfcfa 0%, #f9f8f4 100%);
+  border: 1px solid #dfe4ee;
+  box-shadow: 0 10px 28px -14px rgba(15, 27, 58, 0.1);
+}
+
+.card-dalil {
+  background: linear-gradient(135deg, #f8f6f0 0%, #eef2fa 100%);
+  border: 1px solid #d6dff0;
+  box-shadow: 0 8px 24px -14px rgba(20, 40, 92, 0.12);
+}
+
+/* Gradasi tombol Midnight-to-Royal-Sapphire yang menyatu harmonis dengan UI */
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #11214e 0%, #1d3c8c 52%, #2956c5 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(191, 219, 254, 0.22);
+  box-shadow: 0 8px 20px -8px rgba(23, 50, 122, 0.44);
+  transition: all 0.25s ease;
+}
+
+.btn-primary-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0d1a3f 0%, #173278 52%, #2249ad 100%);
+  box-shadow: 0 10px 24px -8px rgba(17, 36, 92, 0.52);
+  transform: translateY(-1px);
+}
+
+/* Tombol Warm Cream-Ivory (serasi dengan tombol putih/krem pada header & hero referensi) */
+.btn-warm-gradient {
+  background: linear-gradient(135deg, #fbfaf6 0%, #f3f0e6 55%, #eae5d8 100%);
+  color: #101f48;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 20px -8px rgba(8, 16, 40, 0.36);
+  transition: all 0.25s ease;
+}
+
+.btn-warm-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffffff 0%, #f6f3eb 55%, #eee9dc 100%);
+  box-shadow: 0 10px 24px -8px rgba(8, 16, 40, 0.42);
+  transform: translateY(-1px);
+}
+
+/* Tombol Sekunder Ice-Sapphire lembut */
+.btn-soft-gradient {
+  background: linear-gradient(135deg, #edf2fb 0%, #f4f7fc 55%, #fafbfe 100%);
+  color: #1a377d;
+  border: 1px solid #d2ddf2;
+  box-shadow: 0 4px 12px -6px rgba(24, 52, 122, 0.14);
+  transition: all 0.22s ease;
+}
+
+.btn-soft-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e2ebfa 0%, #ecf2fb 55%, #f5f8fd 100%);
+  border-color: #b7c9ec;
+  transform: translateY(-1px);
+}
+
+/* Tombol Frosted Navy Glass pada Hero & Banner Gelap */
+.btn-glass-gradient {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(147, 197, 253, 0.08) 100%);
+  color: #eef4ff;
+  border: 1px solid rgba(191, 219, 254, 0.24);
+  backdrop-filter: blur(8px);
+  transition: all 0.22s ease;
+}
+
+.btn-glass-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(147, 197, 253, 0.14) 100%);
+  transform: translateY(-1px);
+}
+
+/* Hero Obsidian-to-Royal-Sapphire Gradient — persis nuansa tema referensi */
+.hero-serene {
+  background:
+    radial-gradient(circle at 90% 18%, rgba(59, 130, 246, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(30, 64, 175, 0.26) 0%, transparent 48%),
+    linear-gradient(135deg, #091024 0%, #101f48 52%, #1d3c8c 100%);
+}
+
+/* Accordion transisi halus */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Print Stylesheet untuk Ringkasan Kalkulator Zakat */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
